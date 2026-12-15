@@ -12,7 +12,7 @@
 
 ## 3. P2 · Backend and frontend contacts
 
-- [ ] 3.1 Write C1–C2 cases for name, duplicate warning, search, notes and linked deletion.
+- [x] 3.1 Write C1–C2 cases for name, duplicate warning, search, notes and linked deletion.
 - [ ] 3.2 Deliver scoped contact API and screens. Verify a foreign note cannot be read or attached.
 
 ## 4. P3 · Backend and frontend sales pipeline
