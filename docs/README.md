@@ -1,6 +1,6 @@
 # MiniCRM handbook
 
-Start with the question you need to answer. All behavior below is a target for discussion or implementation. The only running artifact here is a local [prototype](prototype/index.html).
+Start with the question you need to answer. Compare the target behavior below with [verified work](planning/progress.md). Use the [local setup](engineering/local.md) for development or the separate [prototype](prototype/index.html) for a simulated walkthrough.
 
 | Question | Read |
 | --- | --- |

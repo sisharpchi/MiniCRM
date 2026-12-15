@@ -7,6 +7,7 @@ Use the [implementation checklist](../../openspec/changes/add-sales-pilot/tasks.
 | Documentation and prototype | Strict OpenSpec, links, Chrome at 360, 768 and 1366 px. Published in c8b1264 | No user interviews yet |
 | Team setup | [Lead workflow](../engineering/team.md), role boundaries, device-local continuation and verified branch push | Device must remain available |
 | 2.1 · W1–W3 fixture | Node contract with Atlas, Bravo and three test sessions in `tests/access.test.mjs` | Expected connection refusal until host and access routes exist |
+| 2.2 · Foundation | Five-project .NET 10 build. Migration test failed before creation then passed. PostgreSQL 17 Compose healthy with 21 public tables. Clean npm install, lint, production build and 8 Chromium cases with simulated API passed | CI definition added. Server access still pending at this checkpoint |
 
 ## External gates
 

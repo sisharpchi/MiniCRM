@@ -2,7 +2,9 @@
 
 A small sales team should be able to answer a Telegram inquiry, agree on a next step and see who owes the customer a call. MiniCRM is a proposed web CRM for service businesses in Uzbekistan.
 
-**Planning and interactive demo only.** Open [the prototype](docs/prototype/index.html) locally in a browser. Try **Malika Karimova → Draft reply → Review reply → Simulate send**. Use fictional data. Refresh to reset. There is no live bot, AI service, account system or deployed application.
+**In development.** Follow the [local setup](docs/engineering/local.md) for the .NET 10 host, PostgreSQL and React client. Check [verified work](docs/planning/progress.md) before using a proposed feature. There is no live pilot deployment.
+
+For a separate offline design walkthrough open [the prototype](docs/prototype/index.html) locally in a browser. Try **Malika Karimova → Draft reply → Review reply → Simulate send**. Use fictional data. Refresh to reset.
 
 [![Preview of the interactive Atlas Studio pipeline](docs/prototype/pipeline.png)](docs/prototype/index.html)
 

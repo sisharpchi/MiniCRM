@@ -1,0 +1,48 @@
+name: Pilot checks
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: pilot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: minicrm
+          POSTGRES_USER: minicrm
+          POSTGRES_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U minicrm" --health-interval 5s
+          --health-timeout 5s --health-retries 12
+    env:
+      OPENSPEC_TELEMETRY: '0'
+      ConnectionStrings__Default: Host=localhost;Database=minicrm;Username=minicrm;Password=${{ github.run_id }}-${{ github.run_attempt }}-ci
+      MINICRM_TEST_DB: Host=localhost;Database=minicrm;Username=minicrm;Password=${{ github.run_id }}-${{ github.run_attempt }}-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npx --yes @fission-ai/openspec@2.2.0 validate --all --strict
+      - run: dotnet tool restore
+      - run: dotnet build backend/MiniCRM.sln
+      - run: dotnet ef database update --project backend/MiniCRM.Infrastructure --startup-project backend/MiniCRM.Api --no-build
+      - run: dotnet test backend/MiniCRM.sln --no-build
+      - working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          npx playwright install --with-deps chromium
+          npm test

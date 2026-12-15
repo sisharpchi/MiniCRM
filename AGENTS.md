@@ -1,6 +1,6 @@
 # Working in MiniCRM
 
-Build the smallest reliable workflow from inquiry to human reply and follow-up. Read [the handbook](docs/README.md) for the relevant area. The current tree is planning material and an offline prototype. Do not describe proposed behavior as shipped.
+Build the smallest reliable workflow from inquiry to human reply and follow-up. Read [the handbook](docs/README.md) for the relevant area. Check [verified work](docs/planning/progress.md) and the actual source. Do not describe proposed behavior as shipped.
 
 ## Before editing
 
