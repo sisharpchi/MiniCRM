@@ -8,7 +8,7 @@
 - [x] 2.1 Define W1–W3 test fixtures and wire examples for two independent workspaces.
 - [x] 2.2 Scaffold the four production projects, xUnit project, React client, PostgreSQL, Compose and CI. Check references and migrations.
 - [x] 2.3 Implement registration, Identity login, CSRF, logout, workspace creation and switching. Demonstrate denial in another tenant.
-- [ ] 2.4 Implement code preview, redemption, revocation, removal and assignment safeguards. Test parallel redemption and stale access.
+- [x] 2.4 Implement code preview, redemption, revocation, removal and assignment safeguards. Test parallel redemption and stale access.
 
 ## 3. P2 · Backend and frontend contacts
 

@@ -8,7 +8,7 @@ namespace MiniCRM.Application.Features.Workspaces;
 public static class WorkspaceRegistration
 {
     public static IServiceCollection AddWorkspaces(this IServiceCollection services) =>
-        services.AddScoped<WorkspaceService>();
+        services.AddScoped<WorkspaceService>().AddScoped<TeamService>();
 }
 
 public sealed record WorkspaceDto(Guid Id, string Name, string Role, string Zone, string Currency, bool AiEnabled, int Version);

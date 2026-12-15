@@ -9,6 +9,7 @@ Use the [implementation checklist](../../openspec/changes/add-sales-pilot/tasks.
 | 2.1 · W1–W3 fixture | Node contract with Atlas, Bravo and three test sessions in `tests/access.test.mjs` | Expected connection refusal until host and access routes exist |
 | 2.2 · Foundation | Five-project .NET 10 build. Migration test failed before creation then passed. PostgreSQL 17 Compose healthy with 21 public tables. Clean npm install, lint, production build and 8 Chromium cases with simulated API passed | CI definition added. Server access still pending at this checkpoint |
 | 2.3 · Accounts and workspaces | 3 xUnit tests, 8 simulated browser cases and a real Chromium journey passed with local HTTPS and PostgreSQL. Confirmed CSRF, switch, logout and foreign 403. Foundation CI passed on GitHub | Public enrollment must stay closed pending identity verification |
+| 2.4 · Team access | 7 xUnit cases, HTTP contract and live Chromium passed. Concurrent redemption created one member. Removal preserved notes and released open assignments. Task 2.3 CI passed | P0 human discovery still open |
 
 ## External gates
 
