@@ -1,0 +1,3 @@
+interface:
+  display_name: "MiniCRM Feature"
+  short_description: "Implement a scoped MiniCRM feature and its tests"

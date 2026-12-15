@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>MiniCRM · Atlas Studio</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="33" height="29" viewBox="0 0 33 29" aria-hidden="true">
+          <path fill="#086451" d="M1 28V1l15 14v12L8 19v9zM17 15 32 1v27h-7v-9l-8 8z" />
+          <path fill="#59bf99" d="m9 1 7.5 7L24 1z" /></svg
+        >MiniCRM
+      </div>
+      <span class="workspace">Atlas Studio</span>
+      <nav aria-label="Workspace"></nav>
+      <button id="reset" title="Reset demo">Reset demo</button>
+      <span class="me" title="Demo operator">DS</span>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <h1></h1>
+          <div id="subtitle"></div>
+        </div>
+        <button class="primary" id="add" aria-label="Add deal">＋ Add deal</button>
+      </div>
+      <div id="tools">
+        <label id="search"
+          ><input
+            id="query"
+            type="search"
+            aria-label="Search deals"
+            placeholder="Search deals or contacts"
+        /></label>
+        <select id="source" aria-label="Filter by source">
+          <option>All sources</option>
+          <option>Telegram</option>
+          <option>Manual</option>
+        </select>
+        <select id="due" aria-label="Filter by follow-up">
+          <option>All follow-ups</option>
+          <option>Overdue</option>
+          <option>Due today</option>
+          <option>No follow-up</option>
+        </select>
+        <div class="switch" aria-label="View"></div>
+      </div>
+      <section id="content" aria-label="Sales workspace"></section>
+      <footer>
+        Interactive demo · Fictional data · 15 Dec 2026, 10:00 Tashkent · Changes reset on reload
+      </footer>
+    </main>
+    <dialog aria-labelledby="detailTitle"></dialog>
+    <div role="status" id="notice"></div>
+  </body>
+</html>

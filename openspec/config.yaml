@@ -1,0 +1,16 @@
+schema: spec-driven
+context: |
+  MiniCRM is a proposed Telegram-first CRM for service teams in Uzbekistan.
+  Read docs/SPEC.md, docs/business/rules.md and docs/architecture.md.
+  One .NET 10 Minimal API host, four production projects, one PostgreSQL database.
+  React and Vite web client. Human confirmation for every outgoing reply.
+  docs/prototype is an offline example, not evidence of shipped behavior.
+rules:
+  proposal:
+    - Name the affected business rule IDs, exclusions and integration consequences.
+  design:
+    - Identify the contract, ownership, tenant boundary, recovery and testing approach.
+  specs:
+    - Specify observable behavior with exact WHEN and THEN examples including failure paths.
+  tasks:
+    - Group by outcome and dependency. Include verification and leave unbuilt work unchecked.
