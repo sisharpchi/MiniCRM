@@ -13,6 +13,7 @@ Start with the question you need to answer. All behavior below is a target for d
 | What connects the two teams? | [HTTP contract](engineering/api.md), [backend](engineering/backend.md), [frontend](engineering/frontend.md) |
 | How do we handle real customers safely? | [Telegram and AI](engineering/integrations.md), [privacy](privacy.md), [security review](engineering/security.md) |
 | What should I work on? | [Roadmap and backlog](planning/roadmap.md), [tasks](../openspec/changes/add-sales-pilot/tasks.md), [contributing](../CONTRIBUTING.md) |
+| Who implements and reviews each task? | [Team workflow](engineering/team.md), [delivery record](planning/progress.md) |
 | How do we work with agents and verify a change? | [Rules](../AGENTS.md), [specs and skills](engineering/specs.md), [tests](engineering/testing.md) |
 | How do we ship and recover? | [Operations](engineering/operations.md), [pilot handover and release notes](releases/pilot.md) |
 

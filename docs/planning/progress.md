@@ -1,0 +1,12 @@
+# Delivery record
+
+Use the [implementation checklist](../../openspec/changes/add-sales-pilot/tasks.md) for task state. For exact commit IDs run `git log --oneline --first-parent` on `codex/sales-pilot`. An unchecked release gate stays open until verified.
+
+| Work | Evidence | Remaining |
+| --- | --- | --- |
+| Documentation and prototype | Strict OpenSpec, links, Chrome at 360, 768 and 1366 px. Published in c8b1264 | No user interviews yet |
+| Team setup | [Lead workflow](../engineering/team.md), role boundaries, device-local continuation and verified branch push | Device must remain available |
+
+## External gates
+
+P0 requires interviews and a pilot decision. P7 requires a real business's data review, approved test bot, hosting, delivery authorization and onboarding. No local test substitutes for those decisions.

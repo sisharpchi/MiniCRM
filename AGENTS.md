@@ -4,6 +4,8 @@ Build the smallest reliable workflow from inquiry to human reply and follow-up. 
 
 ## Before editing
 
+For delegated pilot delivery, follow the [team workflow](docs/engineering/team.md). Only the lead publishes reviewed tasks to the designated feature branch under the user's push authorization.
+
 1. Inspect the working tree and preserve unrelated changes. Identify the requested scope and applicable [rules](docs/business/rules.md).
 2. For pilot behavior read the [proposal](openspec/changes/add-sales-pilot/proposal.md), design, relevant scenario and [task group](openspec/changes/add-sales-pilot/tasks.md). After archive use the current capability spec and any newer change. Resolve contradictions in the same review.
 3. Trace impacted contracts in [architecture](docs/architecture.md) and [HTTP](docs/engineering/api.md). For UI read the [design profile](docs/design-profile.md). Use the [project skills](docs/engineering/specs.md) where helpful.
