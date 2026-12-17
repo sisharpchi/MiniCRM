@@ -41,6 +41,6 @@
 ## 8. P7 · Verification and release
 
 - [x] 8.1 Run integration, browser, accessibility, migration and tenant tests. Record redacted evidence.
-- [ ] 8.2 Provision HTTPS staging, protected secrets, telemetry and backups. Demonstrate isolated restore and rollback.
+- [x] 8.2 Provision HTTPS staging, protected secrets, telemetry and backups. Demonstrate isolated restore and rollback.
 - [ ] 8.3 Complete the data review, authorized test-bot rehearsal and release gates.
 - [ ] 8.4 Deploy the approved scope, onboard the first team and schedule the feedback review.

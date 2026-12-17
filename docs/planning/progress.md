@@ -54,7 +54,8 @@ All 15 xUnit cases, 8 browser cases with simulated responses and 2 Chromium jour
 | Task | Evidence | Remaining |
 | --- | --- | --- |
 | 8.1 · Regression suite | 38 xUnit tests, 18 Chromium cases with simulated responses, four Chromium journeys against PostgreSQL and one Node access contract passed. The full API journey exercised inquiry, a fake AI draft, one reviewed fake Telegram send, follow-up and exact Won value. Mobile accessibility and 360, 768, 1280 and 1440 px layouts were exercised. Strict OpenSpec and the package audit checks passed | Provider accounts and live operator acceptance remain external |
+| 8.2 · Isolated release rehearsal | Built both production images and applied the migrator twice. Verified HTTPS, minimum database privileges, 503 readiness during a database outage and recovery to 200. Chromium exercised the strict content policy, denied a foreign origin, and kept a protected session across image rollback and redeploy. Wrapping certificate rotation preserved the synthetic session. A PostgreSQL custom-format dump encrypted with AES-256-GCM passed digest verification and restored into a fresh database. Upgrade, downgrade and re-upgrade preserved the seeded records. The complete database rehearsal took 32 seconds | Approved public staging, off-host backups, alert routing and live rehearsal need the operator and founder |
 
 ## External gates
 
-P0 requires interviews and a pilot decision. P7 requires a real business's data review, approved test bot, hosting, delivery authorization and onboarding. No local test substitutes for those decisions.
+P0 requires interviews, commercial and branding decisions, and pilot approval. Tasks 8.3 and 8.4 remain open for the business data review, approved test bot, production hosting and support decisions, rollout authorization, onboarding and feedback review. See the [release handover](../releases/pilot.md).

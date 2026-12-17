@@ -12,6 +12,7 @@ using MiniCRM.Infrastructure.Data;
 using MiniCRM.Infrastructure.Assistance;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.ConfigurePilotFiles();
 builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.None);
 builder.Services.AddDbContext<AppDbContext>(o =>
@@ -25,16 +26,14 @@ builder.Services.AddSales();
 builder.Services.AddTelegram(builder.Configuration);
 builder.Services.AddOpenAiAssistance(builder.Configuration);
 var app = builder.Build();
+app.UsePilotHosting();
 app.UseAccess();
 app.MapAuth();
 app.MapWorkspaces();
 app.MapSales();
 app.MapTelegram();
 app.MapAssistance();
-app.MapGet("/health/live", () => Results.Ok());
-app.MapGet("/health/ready", async (IAppDbContext db, CancellationToken ct) =>
-    await db.Database.CanConnectAsync(ct) && !(await db.Database.GetPendingMigrationsAsync(ct)).Any()
-        ? Results.Ok() : Results.StatusCode(503));
+app.MapHealth();
 app.Run();
 
 public partial class Program;

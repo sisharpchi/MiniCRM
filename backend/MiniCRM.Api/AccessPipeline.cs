@@ -88,6 +88,8 @@ public static class AccessPipeline
                 !HttpMethods.IsHead(req.Method) && !HttpMethods.IsOptions(req.Method) &&
                 !req.Path.StartsWithSegments("/api/telegram/webhook"))
             {
+                if (app.Environment.IsProduction() && PilotHosting.HasForeignOrigin(req))
+                    throw new AppError(403, "invalid_origin", "Submit this request from the pilot site.");
                 if (!req.Headers.ContainsKey("X-CSRF-TOKEN") ||
                     !await ctx.RequestServices.GetRequiredService<IAntiforgery>().IsRequestValidAsync(ctx))
                     throw new AppError(403, "invalid_csrf", "Refresh your session.");

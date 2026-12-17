@@ -1,6 +1,6 @@
 # Contributing
 
-Read [the product](docs/SPEC.md), [architecture](docs/architecture.md) and [working rules](AGENTS.md). Open the [local demo](docs/prototype/index.html) directly in a browser. There is no application startup command yet.
+Read [the product](docs/SPEC.md), [architecture](docs/architecture.md) and [working rules](AGENTS.md). Use the [local setup](docs/engineering/local.md) for the application or open the [offline demo](docs/prototype/index.html) directly in a browser.
 
 1. Choose a [task group](openspec/changes/add-sales-pilot/tasks.md) or an explicitly requested change. Describe the user outcome, rule IDs, dependencies, affected screens and API, failure case and evidence. Use that as an issue brief if the team uses a tracker.
 2. Work on a short branch such as `codex/p2-contact-search`. Keep the diff focused. For new observable behavior follow the [spec workflow](docs/engineering/specs.md). Fixes restoring documented behavior need a regression test.

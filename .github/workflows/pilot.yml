@@ -57,3 +57,14 @@ jobs:
           trap 'kill "$api_pid" 2>/dev/null || true' EXIT
           curl --insecure --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 https://localhost:7248/health/ready
           npm --prefix frontend run test:live
+  release-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate deployment configuration
+        run: docker compose --env-file deploy/pilot.env.example -f deploy/compose.yml --profile migration config --quiet
+      - name: Build production images
+        run: |
+          docker build --target runtime -t minicrm-web:ci .
+          docker build --target migrator -t minicrm-migrator:ci .

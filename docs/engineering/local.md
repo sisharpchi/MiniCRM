@@ -22,3 +22,5 @@ In a separate shell in `frontend` run `npm.cmd ci`, `npm.cmd run lint`, `npm.cmd
 For real integration checks use an isolated local database. The .NET tests create and drop uniquely named test databases using the dedicated test server account. `npm.cmd run test:live` exercises the running HTTPS API through a fresh localhost Vite proxy and creates synthetic records in the configured development database. Do not reuse that database for actual customers.
 
 Registration is open locally in Development and Testing. Other environments deny new addresses by default. `Pilot__VerifiedEmails__0` and subsequent indexed entries restrict enrollment to an operator's list. An email allowlist alone cannot prove mailbox ownership. Do not expose enrollment publicly before a verified enrollment process exists. Sign-out invalidates all sessions for the account.
+
+For an isolated production-image rehearsal, follow the [deployment runbook](operations.md) with a distinct Compose project and volumes. Keep the local developer database out of this exercise. Telegram and OpenAI test suites replace outbound adapters with synthetic providers.

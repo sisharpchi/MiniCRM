@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import { setNonce } from "get-nonce";
 import { useEffect, useState, useContext, type ReactNode } from "react";
 import {
   BrowserRouter,
@@ -40,6 +41,9 @@ import { DealDetail } from "./pages/deal-detail";
 import { Tasks } from "./pages/tasks";
 import { Today } from "./pages/today";
 import "./style.css";
+
+const styleNonce = document.querySelector<HTMLMetaElement>('meta[name="minicrm-style-nonce"]')?.nonce;
+if (styleNonce && styleNonce !== "__MINICRM_STYLE_NONCE__") setNonce(styleNonce);
 
 function createClient(onError?: (error: Error) => void) {
   return new QueryClient({

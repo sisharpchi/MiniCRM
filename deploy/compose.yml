@@ -1,0 +1,69 @@
+name: minicrm-pilot
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: minicrm
+      POSTGRES_USER: pilot_admin
+      POSTGRES_PASSWORD_FILE: /run/pilot-db/admin-password
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./init-db.sh:/docker-entrypoint-initdb.d/10-minicrm.sh:ro
+      - ${PILOT_DB_SECRETS:?Set PILOT_DB_SECRETS}:/run/pilot-db:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U pilot_admin -d minicrm"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+    restart: unless-stopped
+  migrate:
+    profiles: ["migration"]
+    image: ${PILOT_MIGRATOR_IMAGE:-minicrm-migrator:local}
+    build:
+      context: ..
+      target: migrator
+    environment:
+      PGHOST: db
+      PGDATABASE: minicrm
+      PGUSER: minicrm_migrator
+    volumes:
+      - ${PILOT_DB_SECRETS:?Set PILOT_DB_SECRETS}/migrator-password:/run/pilot-db/migrator-password:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    image: ${PILOT_WEB_IMAGE:-minicrm-web:local}
+    build:
+      context: ..
+      target: runtime
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      PILOT_HOST: ${PILOT_HOST:-localhost}
+      AllowedHosts: ${PILOT_HOST:-localhost}
+      Kestrel__Certificates__Default__Path: /run/pilot-web/tls.pfx
+      DataProtection__KeyDirectory: /var/lib/minicrm/keys
+      DataProtection__CertificatePath: /run/pilot-web/keys.pfx
+      MINI_CRM_CONFIG_DIRECTORY: /run/pilot-config
+      Logging__LogLevel__Default: Warning
+      Logging__LogLevel__MiniCRM.Application: Information
+      Telegram__PublicBaseUrl: ${PILOT_PUBLIC_ORIGIN:-}
+      Assistance__Enabled: ${PILOT_ASSISTANCE_ENABLED:-false}
+      Assistance__Model: ${PILOT_OPENAI_MODEL:-}
+    ports:
+      - "${PILOT_BIND_ADDRESS:-127.0.0.1}:${PILOT_HTTPS_PORT:-8443}:8443"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ${PILOT_WEB_CONFIG:?Set PILOT_WEB_CONFIG}:/run/pilot-config:ro
+      - ${PILOT_WEB_CERTS:?Set PILOT_WEB_CERTS}:/run/pilot-web:ro
+      - keys:/var/lib/minicrm/keys
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  database:
+  keys:
