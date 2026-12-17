@@ -31,6 +31,7 @@ All 15 xUnit cases, 8 browser cases with simulated responses and 2 Chromium jour
 | Task | Evidence | Remaining |
 | --- | --- | --- |
 | 5.1 · Provider contracts | The initial webhook test failed at the missing route. Disposable PostgreSQL and fake Telegram clients exercised owner-only setup, protected credentials, parallel intake, durable deduplication, scoped reply proofs, ambiguous delivery and revocation. The outbound adapter was exercised through a fake HTTP transport | Owner and operator UI evidence in 5.2–5.3. Approved live test-bot rehearsal remains a release gate |
+| 5.2 · Bot setup and intake | Chromium exercised owner setup and confirmed disconnect against simulated responses. PostgreSQL verified stable bot/chat bindings, two parallel first messages, replay after a fresh host and reconnection, recovery after an expired setup, and the verified webhook limit | Keep the public origin blank in isolated deployment rehearsals |
 
 ## External gates
 

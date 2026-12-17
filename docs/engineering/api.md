@@ -49,9 +49,9 @@ Same origin, JSON camelCase, HTTPS, opaque string identifiers, ISO 8601 instants
 | --- | --- | --- |
 | POST W/ai/summary | contactId, language | 200 {text, sourceIds} |
 | POST W/ai/draft | dealId, language, instruction? | 200 {text, sourceIds}. Language uz, ru or en |
-| GET W/telegram | None | {state, botUsername, version}, no credentials |
+| GET W/telegram | None | {state, botUsername, version, canRetry}, no credentials. An expired setup can be retried with the same bot |
 | POST W/telegram/connect · DELETE W/telegram | Owner, token or If-Match | 200 connection status or 204 after disconnect |
-| POST /api/telegram/webhook/{connectionId} | Verified Telegram Update | 200 committed, duplicate or ignored. 503 transient failure |
+| POST /api/telegram/webhook/{connectionId} | Verified Telegram Update, maximum 64 KiB | 200 committed, duplicate or ignored. 403 invalid credential, 429 with Retry-After for intake limits, 503 transient failure |
 | GET W/deals/{id}/messages | Page | Scoped thread including outbound states |
 | POST W/deals/{id}/replies/preview | text | 200 {recipient, botUsername, text, proof, expiresAt} |
 | POST W/deals/{id}/replies | text, proof, requestId (UUID) | 201 first attempt, 200 replay, 202 pending. Return {requestId, state, messageId} |
