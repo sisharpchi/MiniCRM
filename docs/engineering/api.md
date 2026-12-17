@@ -32,11 +32,11 @@ Same origin, JSON camelCase, HTTPS, opaque string identifiers, ISO 8601 instants
 | GET W/contacts · POST W/contacts | q or {name, phone?, email?} | Contact list or created record. A write returns matchWarning for another contact with a matching normalized phone or email in this workspace |
 | GET / PUT / DELETE W/contacts/{id} | Read, replace editable fields with version, or If-Match | Contact including version or 204. Linked delete gives 409 `contact_in_use` |
 | GET / POST W/contacts/{id}/notes | Page or {text} | List or note {id, text, authorId, createdAt} |
-| GET W/stages | None | Five {id, key, sortOrder, outcome} entries |
-| GET W/deals | stageId, q (contact or title), contactId, source, followUp, cursor, limit | Cards plus matching stage counts, known sums and unknown counts. For a single lane fetch its own page |
+| GET W/stages | None | Array of five {id, key, sortOrder, outcome} entries |
+| GET W/deals | stageId, q (contact or title), contactId, source, followUp, cursor, limit | {items, nextCursor, stageCounts}. Each total contains {stageId, count, knownValue, unquotedCount}. A single lane can fetch its own page |
 | POST W/deals | contactId, title, value, assigneeId? | Manual New deal |
-| GET / PUT W/deals/{id} | Read or {title, value, assigneeId, version} | Deal with contact, stageId, source, nextTask, closedAt, version and reply eligibility |
-| PATCH W/deals/{id}/stage | stageId, version, confirmClose?, lossReason? | Persisted deal and cancelledTaskCount. Terminal moves require confirmClose |
+| GET / PUT W/deals/{id} | Read or {title, value, assigneeId, version} | Deal with contact {id, name}, stageId, source, nextTask, pendingTaskCount, closedAt, lossReason, version, updatedAt and replyEligible |
+| PATCH W/deals/{id}/stage | stageId, version, confirmClose?, lossReason? | {deal, cancelledTaskCount}. Terminal moves require confirmClose |
 | GET / POST W/tasks | dealId, state, bucket, assigneeId filters or {title, dueAt, dealId?, assigneeId?} | List or task with state and version |
 | PATCH W/tasks/{id} | version plus changed title, dueAt, assigneeId or terminal state | Task. Repeat identical completion returns saved completion |
 | GET W/dashboard | None | {asOf, zone, stageCounts, openCount, openValue, unquotedCount, wonCount, wonValue, missingFollowUpCount, overdueCount, todayCount, upcomingCount} |
@@ -65,5 +65,7 @@ The proof is short lived and bound to the exact review. See [delivery rules](int
 POST to a verified workspace's contacts collection with `{"name":"  Lola  ","phone":null}`. A 201 body could be `{"id":"c1","name":"Lola","phone":null,"email":null,"version":1}`. Use that ID on a deal with `{"contactId":"c1","title":"Oak desk","value":"1200000.00"}`. IDs are abbreviated here.
 
 A second operator moving an old version receives `{"status":409,"title":"Deal has changed","code":"stale_version","traceId":"demo-17"}`. Fetch the current deal, show the difference and offer a fresh action. Never silently retry the mutation.
+
+Closing Won with a null value returns 400 `value_required`. An active send returns 409 `reply_pending`. An unacknowledged uncertain send returns 409 `reply_unknown`. A closed deal is read-only. Closing cancels pending linked tasks in the same transaction.
 
 For a contact with a note or any deal, including a Lost deal, DELETE with the current quoted version returns 409 and code `contact_in_use`. The existing customer and history remain readable. A phone match in a different workspace has no effect on the warning flag.

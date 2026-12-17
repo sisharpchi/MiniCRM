@@ -24,6 +24,7 @@ All 15 xUnit cases, 8 browser cases with simulated responses and 2 Chromium jour
 | --- | --- | --- |
 | 4.1 · Deal contracts | Four xUnit cases on disposable PostgreSQL failed at the missing stages route, then passed against the implemented API. Checked decimal precision, unquoted versus zero, two workspaces, stale writes, pending replies and transactional closure | Board and outcome browser verification in 4.2–4.3 |
 | 4.2 · Pipeline UI | Five Chromium cases with simulated responses passed, including 360, 768, 1280 and 1440 px, mobile accessibility and Uzbek/Russian labels. Live Chromium on PostgreSQL created deals from a contact and preserved desktop drag and keyboard stage movements after reload | Live outcome regression recorded in 4.3 |
+| 4.3 · Outcomes | The live Chromium journey used a second authenticated session to save a newer version. The stale close was refused, a fresh confirmation closed the deal Won at exactly zero UZS, and reopening failed. PostgreSQL also verified pending-task cancellation and reply blockers | Real task-creation race in 6.2 |
 
 ## External gates
 
