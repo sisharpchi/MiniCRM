@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 const workspace = {
   id: "atlas",
@@ -215,4 +216,57 @@ test("T1 creates workspace-local due times, reschedules, completes and keeps his
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     360,
   );
+});
+
+test("T2 and M1 display server totals and queue boundaries and apply the assignee filter", async ({
+  page,
+}) => {
+  await mock(page);
+  await page.goto("/w/atlas/today");
+  await expect(
+    page.getByRole("heading", { name: "Today", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Open deals", exact: true }),
+  ).toContainText("1,200,000 UZS");
+  await expect(
+    page.getByRole("region", { name: "Open deals", exact: true }),
+  ).toContainText("Unquoted: 1");
+  await expect(
+    page.getByRole("region", { name: "Won deals", exact: true }),
+  ).toContainText("800,000 UZS");
+  await expect(
+    page.getByRole("region", { name: "Overdue", exact: true }),
+  ).toContainText("Send measurements");
+  await expect(
+    page.getByRole("region", { name: "Due today", exact: true }),
+  ).toContainText("Check dimensions");
+  await expect(
+    page.getByRole("region", { name: "Upcoming", exact: true }),
+  ).toContainText("Prepare sample");
+  await expect(page.getByText("Follow up after delivery")).toHaveCount(0);
+  await expect(
+    page.getByRole("region", { name: "Missing follow-up" }),
+  ).toContainText("Reading nook");
+
+  await page
+    .getByRole("combobox", { name: "Assignee" })
+    .selectOption("unassigned");
+  await expect(
+    page.getByRole("region", { name: "Open deals", exact: true }),
+  ).toContainText("0 UZS");
+  await expect(
+    page.getByRole("region", { name: "Upcoming", exact: true }),
+  ).toContainText("Prepare sample");
+  await expect(page.getByText("Check dimensions")).toHaveCount(0);
+  await expect(page.getByText("Reading nook")).toHaveCount(0);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.getByRole("combobox", { name: "Language" }).selectOption("uz");
+  await expect(
+    page.getByRole("heading", { name: "Bugun", exact: true }),
+  ).toBeVisible();
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(violations.map(({ id }) => id)).toEqual([]);
 });

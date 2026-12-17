@@ -18,7 +18,7 @@ import {
   useMutation,
   useQuery,
 } from "@tanstack/react-query";
-import { Columns3, ContactRound, LogOut, Globe, Settings as Gear, SquareCheck } from "lucide-react";
+import { CalendarDays, Columns3, ContactRound, LogOut, Globe, Settings as Gear, SquareCheck } from "lucide-react";
 import { Contacts, ContactDetail } from "./pages/contacts";
 import {
   type Identity,
@@ -38,6 +38,7 @@ import { Settings } from "./pages/settings";
 import { Pipeline } from "./pages/pipeline";
 import { DealDetail } from "./pages/deal-detail";
 import { Tasks } from "./pages/tasks";
+import { Today } from "./pages/today";
 import "./style.css";
 
 function createClient(onError?: (error: Error) => void) {
@@ -182,6 +183,7 @@ function WorkspaceRoutes({
     <Scope.Provider value={{ workspace, identity }}>
       <QueryClientProvider client={client}>
         <Routes>
+          <Route path="/w/:id/today" element={<Today />} />
           <Route path="/w/:id/pipeline" element={<Pipeline />} />
           <Route path="/w/:id/deals/:dealId" element={<DealDetail />} />
           <Route path="/w/:id/tasks" element={<Tasks />} />
@@ -218,6 +220,10 @@ function Account({ identity }: { identity: Identity }) {
       <Header teams={teams.data} workspace={workspace} identity={identity}>
         {workspace && (
           <nav className="order-last flex w-full flex-wrap gap-1 md:order-none md:w-auto">
+            <NavLink to={"/w/" + workspace.id + "/today"}>
+              <CalendarDays size={16} />
+              {t("Today")}
+            </NavLink>
             <NavLink to={"/w/" + workspace.id + "/pipeline"}>
               <Columns3 size={16} />
               {t("Pipeline")}

@@ -40,6 +40,7 @@ All 15 xUnit cases, 8 browser cases with simulated responses and 2 Chromium jour
 | --- | --- | --- |
 | 6.1 · Task and metric contracts | Tests failed at missing routes, then exercised exact local-midnight boundaries, UTC responses, idempotent completion, foreign links, duplicate-safe totals and live database serialization against close | Task and dashboard browser evidence in 6.2–6.3 |
 | 6.2 · Task management | Chromium created linked and standalone tasks, rescheduled in the workspace time zone, and completed standalone work. Closing a deal cancelled exactly two pending tasks. A real PostgreSQL integration case raced task creation against closure and found zero pending linked tasks on the closed deal | Completed and cancelled tasks stay visible as history |
+| 6.3 · Today | Chromium reconciled open and won amounts and the deal's tasks against the Today screen after closure. Simulated browser cases checked assignee and bucket filters, Uzbek labels and mobile accessibility. PostgreSQL confirmed a deal counts once even with two pending tasks | Totals reflect saved CRM outcomes |
 
 ## External gates
 

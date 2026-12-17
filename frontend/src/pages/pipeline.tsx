@@ -10,6 +10,7 @@ import { useWorkspaceTime } from "../lib/time";
 import { dealPath, stageLabels, useStages, type Deal, type DealList, type Stage, type StageCount } from "../features/deals/api";
 import { DealEditor } from "../features/deals/editor";
 import { MoveSelect, useDealMovement } from "../features/deals/movement";
+import { AssigneeFilter } from "../features/tasks/lists";
 
 const laneStyle = {
   new: { bg: "bg-[#ebf2f8]", color: "text-[#216daa]", icon: Circle },
@@ -42,12 +43,14 @@ export function Pipeline() {
   const stageFilter = filters.get("stageId") ?? "";
   const source = filters.get("source") ?? "";
   const followUp = filters.get("followUp") ?? "";
+  const assigneeId = filters.get("assigneeId") ?? "";
   const params = new URLSearchParams();
   if (search.trim()) params.set("q", search.trim());
   if (source) params.set("source", source);
   if (followUp) params.set("followUp", followUp);
   if (contactId) params.set("contactId", contactId);
   if (stageFilter) params.set("stageId", stageFilter);
+  if (assigneeId) params.set("assigneeId", assigneeId);
   const resource = "/deals" + (params.size ? "?" + params : "");
   const deals = useList<Deal, DealList>(resource);
   const stages = useStages();
@@ -105,6 +108,7 @@ export function Pipeline() {
             {stageList.map((stage) => <option key={stage.id} value={stage.id}>{t(stageLabels[stage.key])}</option>)}
           </select>
         )}
+        {assigneeId && <AssigneeFilter value={assigneeId} change={(value) => filter("assigneeId", value)} />}
         <div className="flex w-fit gap-0.5 rounded-lg border p-0.5 sm:ml-auto">
           <Button variant={list ? "ghost" : "outline"} aria-pressed={!list} onClick={() => filter("view", "board")}>
             <Columns3 aria-hidden /> {t("Board")}
