@@ -16,7 +16,13 @@ Use the [implementation checklist](../../openspec/changes/add-sales-pilot/tasks.
 
 P1 and P2 passed local verification. Contacts support scoped search, creation, editing, duplicate warnings, internal notes and deletion of unused records. Cross-workspace note reads and writes are denied. Linked notes, a closed deal or a chat prevent deletion. The UI has English, Uzbek and Russian strings.
 
-All 15 xUnit cases, 8 browser cases with simulated responses and 2 Chromium journeys against the local API and PostgreSQL passed. The frontend build, lint, workflow lint and strict OpenSpec validation passed. P3 has not started. No production deployment was performed.
+All 15 xUnit cases, 8 browser cases with simulated responses and 2 Chromium journeys against the local API and PostgreSQL passed. The frontend build, lint, workflow lint and strict OpenSpec validation passed. GitHub Actions passed for `51a20f8`.
+
+## P3 · Sales pipeline
+
+| Task | Evidence | Remaining |
+| --- | --- | --- |
+| 4.1 · Deal contracts | Four xUnit cases on disposable PostgreSQL failed at the missing stages route, then passed against the implemented API. Checked decimal precision, unquoted versus zero, two workspaces, stale writes, pending replies and transactional closure | Board and outcome browser verification in 4.2–4.3 |
 
 ## External gates
 

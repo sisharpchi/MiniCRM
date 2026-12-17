@@ -11,6 +11,7 @@ public static class SalesEndpoints
     public static void MapSales(this IEndpointRouteBuilder app)
     {
         var sales = app.MapGroup("/api/workspaces/{workspaceId:guid}").RequireAuthorization();
+        sales.MapDeals();
         var contacts = sales.MapGroup("/contacts");
         contacts.MapGet("", async (Guid workspaceId, string? q, int? limit, string? cursor,
             ClaimsPrincipal user, ContactService service, IDataProtectionProvider keys, CancellationToken ct) =>
