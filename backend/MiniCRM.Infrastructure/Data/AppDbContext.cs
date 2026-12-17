@@ -27,6 +27,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<UpdateReceipt> UpdateReceipts => Set<UpdateReceipt>();
     public DbSet<Message> Messages => Set<Message>();
     public DbSet<AiUsage> AiUsages => Set<AiUsage>();
+    public DbSet<AiCallReservation> AiCallReservations => Set<AiCallReservation>();
 
     // Serialize related writes only within this business. Never hold this across provider calls.
     public async Task LockWorkspaceAsync(Guid workspaceId, CancellationToken ct)

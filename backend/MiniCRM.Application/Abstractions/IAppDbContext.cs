@@ -20,6 +20,7 @@ public interface IAppDbContext
     DbSet<UpdateReceipt> UpdateReceipts { get; }
     DbSet<Message> Messages { get; }
     DbSet<AiUsage> AiUsages { get; }
+    DbSet<AiCallReservation> AiCallReservations { get; }
     Task LockWorkspaceAsync(Guid workspaceId, CancellationToken ct);
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 }

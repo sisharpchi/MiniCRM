@@ -42,6 +42,12 @@ All 15 xUnit cases, 8 browser cases with simulated responses and 2 Chromium jour
 | 6.2 · Task management | Chromium created linked and standalone tasks, rescheduled in the workspace time zone, and completed standalone work. Closing a deal cancelled exactly two pending tasks. A real PostgreSQL integration case raced task creation against closure and found zero pending linked tasks on the closed deal | Completed and cancelled tasks stay visible as history |
 | 6.3 · Today | Chromium reconciled open and won amounts and the deal's tasks against the Today screen after closure. Simulated browser cases checked assignee and bucket filters, Uzbek labels and mobile accessibility. PostgreSQL confirmed a deal counts once even with two pending tasks | Totals reflect saved CRM outcomes |
 
+## P6 · Assistance
+
+| Task | Evidence | Remaining |
+| --- | --- | --- |
+| 7.1 · AI boundaries | The baseline HTTP checks failed at the missing settings mutation. Seven PostgreSQL and fake OpenAI transport tests covered scoped minimized context, an injected instruction with zero CRM effects, concurrent quotas, usage counts, provider refusal and the 12-second timeout. EF reported no model drift | Workspace controls and reviewed draft UI in 7.2 |
+
 ## External gates
 
 P0 requires interviews and a pilot decision. P7 requires a real business's data review, approved test bot, hosting, delivery authorization and onboarding. No local test substitutes for those decisions.

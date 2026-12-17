@@ -82,5 +82,11 @@ public static class ProviderMappings
         usage.ToTable(t => t.HasCheckConstraint("CK_AiUsage_Budget", """
             "Reserved" BETWEEN 0 AND 50 AND "InputTokens" >= 0 AND "OutputTokens" >= 0
             """));
+
+        var reservations = model.Entity<AiCallReservation>();
+        reservations.HasOne<Membership>().WithMany()
+            .HasForeignKey(reservation => new { reservation.WorkspaceId, reservation.UserId })
+            .OnDelete(DeleteBehavior.Restrict);
+        reservations.HasIndex(reservation => new { reservation.WorkspaceId, reservation.UserId, reservation.ReservedAt });
     }
 }
