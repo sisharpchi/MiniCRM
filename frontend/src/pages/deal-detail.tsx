@@ -9,6 +9,7 @@ import { useWorkspaceTime } from "../lib/time";
 import { stageLabels, useDeal, useStages } from "../features/deals/api";
 import { DealEditor } from "../features/deals/editor";
 import { MoveSelect, useDealMovement } from "../features/deals/movement";
+import { DealTasks } from "../features/tasks/lists";
 import { TelegramConversation } from "../features/telegram/conversation";
 
 export function DealDetail() {
@@ -89,6 +90,7 @@ function DealPage({ id }: { id: string }) {
               <div className="max-w-xs"><MoveSelect deal={deal} stages={stages.data}
                 disabled={movement.pending} move={movement.move} /></div>}
           </section>
+          <DealTasks deal={deal} />
           {deal.source === "telegram" && <TelegramConversation dealId={deal.id} canReply={deal.replyEligible} />}
         </>
       )}

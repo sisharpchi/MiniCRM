@@ -18,7 +18,7 @@ import {
   useMutation,
   useQuery,
 } from "@tanstack/react-query";
-import { Columns3, ContactRound, LogOut, Globe, Settings as Gear } from "lucide-react";
+import { Columns3, ContactRound, LogOut, Globe, Settings as Gear, SquareCheck } from "lucide-react";
 import { Contacts, ContactDetail } from "./pages/contacts";
 import {
   type Identity,
@@ -37,6 +37,7 @@ import { Picker } from "./features/access/picker";
 import { Settings } from "./pages/settings";
 import { Pipeline } from "./pages/pipeline";
 import { DealDetail } from "./pages/deal-detail";
+import { Tasks } from "./pages/tasks";
 import "./style.css";
 
 function createClient(onError?: (error: Error) => void) {
@@ -183,6 +184,7 @@ function WorkspaceRoutes({
         <Routes>
           <Route path="/w/:id/pipeline" element={<Pipeline />} />
           <Route path="/w/:id/deals/:dealId" element={<DealDetail />} />
+          <Route path="/w/:id/tasks" element={<Tasks />} />
           <Route path="/w/:id/contacts" element={<Contacts />} />
           <Route
             path="/w/:id/contacts/:contactId"
@@ -223,6 +225,10 @@ function Account({ identity }: { identity: Identity }) {
             <NavLink to={"/w/" + workspace.id + "/contacts"}>
               <ContactRound size={16} />
               {t("Contacts")}
+            </NavLink>
+            <NavLink to={"/w/" + workspace.id + "/tasks"}>
+              <SquareCheck size={16} />
+              {t("Tasks")}
             </NavLink>
             <NavLink to={"/w/" + workspace.id + "/settings"}>
               <Gear size={16} />

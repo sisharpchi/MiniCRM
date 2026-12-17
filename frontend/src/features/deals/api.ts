@@ -75,7 +75,9 @@ export async function refreshDeals(client: QueryClient, path: string, saved?: De
       const resource = queryKey[1];
       return typeof resource === "string" && (
         resource === "/deals" || resource.startsWith("/deals?") ||
-        (resource.startsWith("/deals/") && !saved)
+        (resource.startsWith("/deals/") && !saved) ||
+        resource === "/dashboard" || resource.startsWith("/dashboard?") ||
+        ((!saved || saved.closedAt !== null) && (resource === "/tasks" || resource.startsWith("/tasks?")))
       );
     },
   });

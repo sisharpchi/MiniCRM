@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import { dealStrings } from "../features/deals/strings";
+import { taskStrings } from "../features/tasks/strings";
 
 export const languages = { en: "English", ru: "Русский", uz: "O‘zbekcha" };
 export type Language = keyof typeof languages;
@@ -15,6 +16,7 @@ export function useText() {
 type Key = keyof typeof translations;
 const translations = {
   ...dealStrings,
+  ...taskStrings,
   Contacts: ["Контакты", "Kontaktlar"],
   Name: ["Имя", "Ism"],
   Phone: ["Телефон", "Telefon"],

@@ -30,7 +30,7 @@
 ## 6. P5 · Follow-ups and Today
 
 - [x] 6.1 Exercise T1–T2 and M1 with the fixed clock and sample totals.
-- [ ] 6.2 Implement tasks, assignment, due buckets and closure cancellation. Race a new task against closure.
+- [x] 6.2 Implement tasks, assignment, due buckets and closure cancellation. Race a new task against closure.
 - [ ] 6.3 Deliver server totals and queues. Reconcile against deal detail with several tasks.
 
 ## 7. P6 · Assistance
