@@ -18,7 +18,7 @@ import {
   useMutation,
   useQuery,
 } from "@tanstack/react-query";
-import { ContactRound, LogOut, Globe, Settings as Gear } from "lucide-react";
+import { Columns3, ContactRound, LogOut, Globe, Settings as Gear } from "lucide-react";
 import { Contacts, ContactDetail } from "./pages/contacts";
 import {
   type Identity,
@@ -35,6 +35,8 @@ import { Loading, Failure } from "./components/ui/status";
 import { Auth } from "./features/access/auth";
 import { Picker } from "./features/access/picker";
 import { Settings } from "./pages/settings";
+import { Pipeline } from "./pages/pipeline";
+import { DealDetail } from "./pages/deal-detail";
 import "./style.css";
 
 function createClient(onError?: (error: Error) => void) {
@@ -179,6 +181,8 @@ function WorkspaceRoutes({
     <Scope.Provider value={{ workspace, identity }}>
       <QueryClientProvider client={client}>
         <Routes>
+          <Route path="/w/:id/pipeline" element={<Pipeline />} />
+          <Route path="/w/:id/deals/:dealId" element={<DealDetail />} />
           <Route path="/w/:id/contacts" element={<Contacts />} />
           <Route
             path="/w/:id/contacts/:contactId"
@@ -211,7 +215,11 @@ function Account({ identity }: { identity: Identity }) {
     <>
       <Header teams={teams.data} workspace={workspace} identity={identity}>
         {workspace && (
-          <nav className="order-last flex w-full gap-2 md:order-none md:w-auto">
+          <nav className="order-last flex w-full flex-wrap gap-1 md:order-none md:w-auto">
+            <NavLink to={"/w/" + workspace.id + "/pipeline"}>
+              <Columns3 size={16} />
+              {t("Pipeline")}
+            </NavLink>
             <NavLink to={"/w/" + workspace.id + "/contacts"}>
               <ContactRound size={16} />
               {t("Contacts")}

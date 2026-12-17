@@ -107,6 +107,7 @@ export function useMembers() {
 export function useList<T, P extends Page<T> = Page<T>>(
   resource: string,
   refetchInterval?: number,
+  enabled = true,
 ) {
   const { path } = useScope();
   const query = useInfiniteQuery({
@@ -116,6 +117,7 @@ export function useList<T, P extends Page<T> = Page<T>>(
       request<P>(pagePath(path + resource, pageParam), { signal }),
     getNextPageParam: (page) => page.nextCursor,
     refetchInterval,
+    enabled,
   });
   return {
     ...query,

@@ -18,7 +18,7 @@
 ## 4. P3 · Backend and frontend sales pipeline
 
 - [x] 4.1 Test D1–D3 including exact amounts, concurrent versions and closed outcomes.
-- [ ] 4.2 Deliver card creation, assignment, five stages and drag/menu movement. Check persisted reload on phone and desktop.
+- [x] 4.2 Deliver card creation, assignment, five stages and drag/menu movement. Check persisted reload on phone and desktop.
 - [ ] 4.3 Add outcome confirmation and transaction. Verify terminal history and conflicts against a second session.
 
 ## 5. P4 · Telegram
