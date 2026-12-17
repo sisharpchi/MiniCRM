@@ -3,6 +3,7 @@ import { useEffect, useState, useContext, type ReactNode } from "react";
 import {
   BrowserRouter,
   Link,
+  NavLink,
   Route,
   Routes,
   Navigate,
@@ -17,7 +18,8 @@ import {
   useMutation,
   useQuery,
 } from "@tanstack/react-query";
-import { LogOut, Globe, Settings as Gear } from "lucide-react";
+import { ContactRound, LogOut, Globe, Settings as Gear } from "lucide-react";
+import { Contacts, ContactDetail } from "./pages/contacts";
 import {
   type Identity,
   type Workspace,
@@ -177,6 +179,11 @@ function WorkspaceRoutes({
     <Scope.Provider value={{ workspace, identity }}>
       <QueryClientProvider client={client}>
         <Routes>
+          <Route path="/w/:id/contacts" element={<Contacts />} />
+          <Route
+            path="/w/:id/contacts/:contactId"
+            element={<ContactDetail />}
+          />
           <Route path="/w/:id/settings" element={<Settings />} />
           <Route
             path="*"
@@ -204,13 +211,16 @@ function Account({ identity }: { identity: Identity }) {
     <>
       <Header teams={teams.data} workspace={workspace} identity={identity}>
         {workspace && (
-          <Link
-            className="hidden items-center gap-2 font-semibold text-primary lg:flex"
-            to={"/w/" + workspace.id + "/settings"}
-          >
-            <Gear size={16} />
-            {t("Settings")}
-          </Link>
+          <nav className="order-last flex w-full gap-2 md:order-none md:w-auto">
+            <NavLink to={"/w/" + workspace.id + "/contacts"}>
+              <ContactRound size={16} />
+              {t("Contacts")}
+            </NavLink>
+            <NavLink to={"/w/" + workspace.id + "/settings"}>
+              <Gear size={16} />
+              {t("Settings")}
+            </NavLink>
+          </nav>
         )}
       </Header>
       {teams.isPending ? (

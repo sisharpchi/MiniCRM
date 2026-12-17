@@ -5,12 +5,18 @@ Use the [implementation checklist](../../openspec/changes/add-sales-pilot/tasks.
 | Work | Evidence | Remaining |
 | --- | --- | --- |
 | Documentation and prototype | Strict OpenSpec, links, Chrome at 360, 768 and 1366 px. Published in c8b1264 | No user interviews yet |
-| Team setup | [Lead workflow](../engineering/team.md), role boundaries, device-local continuation and verified branch push | Device must remain available |
+| Team setup | [Lead workflow](../engineering/team.md), role boundaries and verified branch pushes | Unattended work paused after P2 |
 | 2.1 · W1–W3 fixture | Node contract with Atlas, Bravo and three test sessions in `tests/access.test.mjs` | Expected connection refusal until host and access routes exist |
 | 2.2 · Foundation | Five-project .NET 10 build. Migration test failed before creation then passed. PostgreSQL 17 Compose healthy with 21 public tables. Clean npm install, lint, production build and 8 Chromium cases with simulated API passed | CI definition added. Server access still pending at this checkpoint |
 | 2.3 · Accounts and workspaces | 3 xUnit tests, 8 simulated browser cases and a real Chromium journey passed with local HTTPS and PostgreSQL. Confirmed CSRF, switch, logout and foreign 403. Foundation CI passed on GitHub | Public enrollment must stay closed pending identity verification |
 | 2.4 · Team access | 7 xUnit cases, HTTP contract and live Chromium passed. Concurrent redemption created one member. Removal preserved notes and released open assignments. Task 2.3 CI passed | P0 human discovery still open |
 | 3.1 · Contact contracts | 14 xUnit cases passed after reproducing missing endpoints. Cases include a customer with only a Lost deal, cross-tenant denial, case-insensitive lookup and stale edits. Task 2.4 CI passed | UI integration follows in 3.2 |
+
+## Checkpoint after task 3.2
+
+P1 and P2 passed local verification. Contacts support scoped search, creation, editing, duplicate warnings, internal notes and deletion of unused records. Cross-workspace note reads and writes are denied. Linked notes, a closed deal or a chat prevent deletion. The UI has English, Uzbek and Russian strings.
+
+All 15 xUnit cases, 8 browser cases with simulated responses and 2 Chromium journeys against the local API and PostgreSQL passed. The frontend build, lint, workflow lint and strict OpenSpec validation passed. P3 has not started. No production deployment was performed.
 
 ## External gates
 

@@ -4,7 +4,7 @@
 
 Run [strict OpenSpec validation](specs.md), `node --check docs/prototype/demo.js` and the [walkthrough](../prototype/README.md). Check relative links, matching rule IDs, example totals and Markdown fences. Browser checks use synthetic data and should show no network requests. They do not prove persistence or tenancy.
 
-## Checks when the application exists
+## Backend and browser checks
 
 Use xUnit for invariants and API integration, real disposable PostgreSQL for constraints and races, and Playwright for the browser. Start the host with test Identity accounts, a fixed clock and fakes for Telegram and OpenAI. Seed A with an Owner and Member, B with another Owner and matching customer names. Include one account with membership in both. Reset storage between cases. No paid or live provider calls in CI.
 
@@ -19,8 +19,8 @@ Use xUnit for invariants and API integration, real disposable PostgreSQL for con
 | A1 | Foreign ID results in zero provider calls. Prompt injection has no effects. Quota race, timeouts, empty context, plain text output and manual fallback |
 | Release | Fresh and previous schema, backup restore, keys after restart, throttling and sanitized diagnostics |
 
-### Future command sequence
+### Command sequence
 
-Run `dotnet build backend/MiniCRM.sln` then `dotnet test backend/MiniCRM.sln --no-build` from root. In frontend run `npm ci`, `npm run lint`, `npm run build` and `npx playwright test` against the disposable environment. Add these scripts and browser setup with the foundation. A containerized service in CI or a local disposable PostgreSQL instance is sufficient. Do not substitute in-memory EF for relational assertions.
+Follow [local setup](local.md) to configure the disposable PostgreSQL service first. Run `dotnet build backend/MiniCRM.sln` then `dotnet test backend/MiniCRM.sln --no-build` from root. In frontend run `npm ci`, `npm run lint`, `npm run build` and `npm test`. The latter uses simulated responses. Run `npm run test:live` against the local test host to verify the real API and persistence. For the separate Node W1–W3 contract, run Vite on localhost:5173 and set `MINICRM_TEST_ORIGIN=http://localhost:5173` before running `node --test tests/access.test.mjs` from root. These checks create synthetic accounts and workspaces.
 
 Capture commit, environment, scenario, observed outcome and any skipped cases. A release needs the [handover record](../releases/pilot.md) in addition to green automation.

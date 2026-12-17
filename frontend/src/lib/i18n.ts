@@ -13,6 +13,44 @@ export function useText() {
 }
 type Key = keyof typeof translations;
 const translations = {
+  Contacts: ["Контакты", "Kontaktlar"],
+  Name: ["Имя", "Ism"],
+  Phone: ["Телефон", "Telefon"],
+  "Search contacts": ["Поиск контактов", "Kontaktlarni qidirish"],
+  "Name, phone or email": [
+    "Имя, телефон или почта",
+    "Ism, telefon yoki pochta",
+  ],
+  "No contacts yet": ["Пока нет контактов", "Hali kontakt yo‘q"],
+  "No matches": ["Совпадений нет", "Natija yo‘q"],
+  "Add contact": ["Добавить контакт", "Kontakt qo‘shish"],
+  "Edit contact": ["Изменить контакт", "Kontaktni tahrirlash"],
+  "Save contact": ["Сохранить контакт", "Kontaktni saqlash"],
+  "Delete contact": ["Удалить контакт", "Kontaktni o‘chirish"],
+  Delete: ["Удалить", "O‘chirish"],
+  "Permanently delete this contact?": [
+    "Удалить контакт навсегда?",
+    "Kontakt butunlay o‘chirilsinmi?",
+  ],
+  "A contact with linked history cannot be deleted.": [
+    "Нельзя удалить контакт с историей.",
+    "Tarixi bor kontaktni o‘chirib bo‘lmaydi.",
+  ],
+  "Another contact has the same phone or email. Both records were kept.": [
+    "У другого контакта такой же телефон или почта. Обе записи сохранены.",
+    "Boshqa kontaktda shu telefon yoki pochta mavjud. Ikkala yozuv ham saqlandi.",
+  ],
+  "All contacts": ["Все контакты", "Barcha kontaktlar"],
+  "Current record": ["Текущая запись", "Joriy yozuv"],
+  "Internal notes": ["Внутренние заметки", "Ichki qaydlar"],
+  "Internal note": ["Внутренняя заметка", "Ichki qayd"],
+  "Add note": ["Добавить заметку", "Qayd qo‘shish"],
+  "Only visible to your team": [
+    "Видно только команде",
+    "Faqat jamoangizga ko‘rinadi",
+  ],
+  "Former member": ["Бывший участник", "Sobiq a’zo"],
+  "No notes yet": ["Пока нет заметок", "Hali qayd yo‘q"],
   Language: ["Язык", "Til"],
   "Sign in": ["Войти", "Kirish"],
   "Sign out": ["Выйти", "Chiqish"],

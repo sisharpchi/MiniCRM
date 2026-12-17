@@ -11,6 +11,40 @@ namespace MiniCRM.Tests.Sales;
 public sealed class ContactHistoryTests(PilotFactory factory) : IClassFixture<PilotFactory>
 {
     [Fact]
+    public async Task Bound_chat_blocks_deletion_and_team_notes_remain_internal()
+    {
+        using var owner = await factory.UserAsync();
+        var workspace = await factory.WorkspaceAsync(owner);
+        await using var scope = factory.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var now = DateTimeOffset.UtcNow;
+        var bot = new TelegramConnection
+        {
+            WorkspaceId = workspace, Username = "example_bot", BotUserId = 4501,
+            State = "disconnected", CreatedAt = now, UpdatedAt = now
+        };
+        var contact = new Contact { WorkspaceId = workspace, Name = "Visitor", CreatedAt = now, UpdatedAt = now };
+        var chat = new Chat
+        {
+            WorkspaceId = workspace, ConnectionId = bot.Id, ContactId = contact.Id,
+            ExternalChatId = 101, CreatedAt = now
+        };
+        db.AddRange(bot, contact, chat);
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var path = $"/api/workspaces/{workspace}/contacts/{contact.Id}";
+        using var deletion = new HttpRequestMessage(HttpMethod.Delete, path);
+        deletion.Headers.IfMatch.ParseAdd("\"1\"");
+        using var result = await owner.SendAsync(deletion);
+        Assert.Equal(HttpStatusCode.Conflict, result.StatusCode);
+        using var note = await owner.PostAsJsonAsync($"{path}/notes", new { text = "Internal only" });
+        Assert.Equal(HttpStatusCode.Created, note.StatusCode);
+        Assert.False(await db.Messages.AnyAsync(m => m.WorkspaceId == workspace));
+        Assert.True(await db.Notes.AnyAsync(n => n.WorkspaceId == workspace && n.ContactId == contact.Id));
+    }
+
+    [Fact]
     public async Task Lost_deal_alone_preserves_contact_and_history()
     {
         using var owner = await factory.UserAsync();
