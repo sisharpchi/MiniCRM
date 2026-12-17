@@ -1,6 +1,7 @@
 using MiniCRM.Api;
 using MiniCRM.Api.Features.Auth;
 using MiniCRM.Api.Features.Sales;
+using MiniCRM.Api.Features.Telegram;
 using MiniCRM.Application.Features.Sales;
 using MiniCRM.Api.Features.Workspaces;
 using MiniCRM.Application.Features.Workspaces;
@@ -19,11 +20,13 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddAccess();
 builder.Services.AddWorkspaces();
 builder.Services.AddSales();
+builder.Services.AddTelegram(builder.Configuration);
 var app = builder.Build();
 app.UseAccess();
 app.MapAuth();
 app.MapWorkspaces();
 app.MapSales();
+app.MapTelegram();
 app.MapGet("/health/live", () => Results.Ok());
 app.MapGet("/health/ready", async (IAppDbContext db, CancellationToken ct) =>
     await db.Database.CanConnectAsync(ct) && !(await db.Database.GetPendingMigrationsAsync(ct)).Any()

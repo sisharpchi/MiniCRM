@@ -26,6 +26,12 @@ All 15 xUnit cases, 8 browser cases with simulated responses and 2 Chromium jour
 | 4.2 · Pipeline UI | Five Chromium cases with simulated responses passed, including 360, 768, 1280 and 1440 px, mobile accessibility and Uzbek/Russian labels. Live Chromium on PostgreSQL created deals from a contact and preserved desktop drag and keyboard stage movements after reload | Live outcome regression recorded in 4.3 |
 | 4.3 · Outcomes | The live Chromium journey used a second authenticated session to save a newer version. The stale close was refused, a fresh confirmation closed the deal Won at exactly zero UZS, and reopening failed. PostgreSQL also verified pending-task cancellation and reply blockers | Real task-creation race in 6.2 |
 
+## P4 · Telegram
+
+| Task | Evidence | Remaining |
+| --- | --- | --- |
+| 5.1 · Provider contracts | The initial webhook test failed at the missing route. Disposable PostgreSQL and fake Telegram clients exercised owner-only setup, protected credentials, parallel intake, durable deduplication, scoped reply proofs, ambiguous delivery and revocation. The outbound adapter was exercised through a fake HTTP transport | Owner and operator UI evidence in 5.2–5.3. Approved live test-bot rehearsal remains a release gate |
+
 ## External gates
 
 P0 requires interviews and a pilot decision. P7 requires a real business's data review, approved test bot, hosting, delivery authorization and onboarding. No local test substitutes for those decisions.

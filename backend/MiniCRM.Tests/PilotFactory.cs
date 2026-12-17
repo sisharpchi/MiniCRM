@@ -5,13 +5,16 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Configuration;
 using MiniCRM.Infrastructure.Data;
 using Npgsql;
 
 namespace MiniCRM.Tests;
 
-public sealed class PilotFactory : WebApplicationFactory<Program>, IAsyncLifetime
+public class PilotFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
+    protected Action<IServiceCollection>? ConfigureServicesForTest { get; init; }
+    protected IReadOnlyDictionary<string, string?>? ConfigurationForTest { get; init; }
     private readonly string database = $"minicrm_test_{Guid.NewGuid():N}";
     private readonly NpgsqlConnectionStringBuilder admin = new(
         Environment.GetEnvironmentVariable("MINICRM_TEST_DB")
@@ -22,6 +25,10 @@ public sealed class PilotFactory : WebApplicationFactory<Program>, IAsyncLifetim
     {
         var connection = new NpgsqlConnectionStringBuilder(admin.ConnectionString) { Database = database, Pooling = false };
         builder.UseEnvironment("Testing").UseSetting("ConnectionStrings:Default", connection.ConnectionString);
+        if (ConfigurationForTest is not null)
+            builder.ConfigureAppConfiguration((_, sources) => sources.AddInMemoryCollection(ConfigurationForTest));
+        if (ConfigureServicesForTest is not null)
+            builder.ConfigureServices(ConfigureServicesForTest);
     }
 
     public async Task InitializeAsync()
