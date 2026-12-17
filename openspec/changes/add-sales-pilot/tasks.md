@@ -36,7 +36,7 @@
 ## 7. P6 · Assistance
 
 - [x] 7.1 Cover A1 with scoped data, malicious instructions, quota exhaustion and provider outage.
-- [ ] 7.2 Deliver the workspace switch for AI, reviewed language options, summaries and editable drafts. Confirm zero autonomous effects.
+- [x] 7.2 Deliver the workspace switch for AI, reviewed language options, summaries and editable drafts. Confirm zero autonomous effects.
 
 ## 8. P7 · Verification and release
 

@@ -61,6 +61,8 @@ Same origin, JSON camelCase, HTTPS, opaque string identifiers, ISO 8601 instants
 
 The proof is short lived and bound to the exact review. See [delivery rules](integrations.md). A successful HTTP response can describe a failed delivery. Read state.
 
+Assistance returns 409 `ai_no_context` without calling the provider when there are no suitable excerpts. A limit returns 429 with `Retry-After`. Timeouts and provider failures return 503. The generated text remains a suggestion until the operator uses it. Sending a Telegram reply always requires a separate preview and confirmation.
+
 ### Example
 
 POST to a verified workspace's contacts collection with `{"name":"  Lola  ","phone":null}`. A 201 body could be `{"id":"c1","name":"Lola","phone":null,"email":null,"version":1}`. Use that ID on a deal with `{"contactId":"c1","title":"Oak desk","value":"1200000.00"}`. IDs are abbreviated here.

@@ -174,7 +174,8 @@ function WorkspaceRoutes({
         window.location.pathname.startsWith(activePath)
       ) {
         if (error.status === 401) window.location.reload();
-        if (error.status === 403) navigate("/denied", { replace: true });
+        if (error.status === 403 && error.code === "access_denied")
+          navigate("/denied", { replace: true });
       }
     });
   });

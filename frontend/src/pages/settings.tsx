@@ -8,6 +8,7 @@ import { Button } from "../components/ui/button";
 import { Modal } from "../components/ui/dialog";
 import { Failure, Loading, More } from "../components/ui/status";
 import { TelegramSettings } from "../features/telegram/settings";
+import { AssistanceSettings } from "../features/assistance/settings";
 
 type Invite = {
   id: string;
@@ -172,6 +173,7 @@ export function Settings() {
         </section>
         {owner && <Invites />}
         <TelegramSettings />
+        <AssistanceSettings />
       </div>
     </main>
   );

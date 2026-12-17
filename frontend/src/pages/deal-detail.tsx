@@ -11,6 +11,7 @@ import { DealEditor } from "../features/deals/editor";
 import { MoveSelect, useDealMovement } from "../features/deals/movement";
 import { DealTasks } from "../features/tasks/lists";
 import { TelegramConversation } from "../features/telegram/conversation";
+import { AssistanceRequest } from "../features/assistance/request";
 
 export function DealDetail() {
   const { dealId = "" } = useParams();
@@ -91,7 +92,10 @@ function DealPage({ id }: { id: string }) {
                 disabled={movement.pending} move={movement.move} /></div>}
           </section>
           <DealTasks deal={deal} />
-          {deal.source === "telegram" && <TelegramConversation dealId={deal.id} canReply={deal.replyEligible} />}
+          {deal.source === "telegram" && (
+            <TelegramConversation dealId={deal.id} canReply={deal.replyEligible} draftSuggestion={(current, apply) =>
+              <AssistanceRequest kind="draft" dealId={deal.id} current={current} apply={apply} />} />
+          )}
         </>
       )}
     </main>

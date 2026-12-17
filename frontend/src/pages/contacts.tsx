@@ -8,6 +8,7 @@ import {
   type Contact,
 } from "../features/contacts/editor";
 import { Notes } from "../features/contacts/notes";
+import { AssistanceRequest } from "../features/assistance/request";
 import { DealEditor } from "../features/deals/editor";
 import { Failure, Loading, More } from "../components/ui/status";
 import { request, useList, useScope } from "../lib/api";
@@ -151,6 +152,7 @@ function Profile({ id }: { id: string }) {
               </dl>
               <div className="row">
                 <DealEditor contact={contact} />
+                <AssistanceRequest kind="summary" contactId={contact.id} />
                 <ContactEditor
                   contact={contact}
                   onSave={(saved) => {

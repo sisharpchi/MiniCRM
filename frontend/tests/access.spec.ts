@@ -180,7 +180,7 @@ test("W1 a lost membership clears the workspace instead of showing stale data", 
 }) => {
   await session(page);
   await page.route("**/api/workspaces/bravo/members*", (route) =>
-    route.fulfill({ status: 403, json: { code: "forbidden" } }),
+    route.fulfill({ status: 403, json: { code: "access_denied" } }),
   );
   await page.goto("/w/bravo/settings");
   await expect(page.getByRole("alert")).toContainText("access");
