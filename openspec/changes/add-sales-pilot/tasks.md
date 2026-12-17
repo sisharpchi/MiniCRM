@@ -25,7 +25,7 @@
 
 - [x] 5.1 Test G1–G3 with fake provider, duplicate deliveries, two first messages and a timed-out send.
 - [x] 5.2 Implement protected owner setup, verified capture, thread and reconnect. Check replay after restart.
-- [ ] 5.3 Implement preview, explicit send, status lookup and unknown acknowledgment. Verify only one call and the correct destination.
+- [x] 5.3 Implement preview, explicit send, status lookup and unknown acknowledgment. Verify only one call and the correct destination.
 
 ## 6. P5 · Follow-ups and Today
 
