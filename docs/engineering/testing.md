@@ -2,7 +2,7 @@
 
 ## Checks available now
 
-Run [strict OpenSpec validation](specs.md), `node --check docs/prototype/demo.js` and the [walkthrough](../prototype/README.md). Check relative links, matching rule IDs, example totals and Markdown fences. Browser checks use synthetic data and should show no network requests. They do not prove persistence or tenancy.
+Run [strict OpenSpec validation](specs.md), `node --check docs/prototype/demo.js` and the [walkthrough](../prototype/README.md). Check relative links, matching rule IDs, examples and Markdown fences. The offline prototype demonstrates interaction with in-memory data. The application checks below exercise persistence and tenancy.
 
 ## Backend and browser checks
 
@@ -22,5 +22,7 @@ Use xUnit for invariants and API integration, real disposable PostgreSQL for con
 ### Command sequence
 
 Follow [local setup](local.md) to configure the disposable PostgreSQL service first. Run `dotnet build backend/MiniCRM.sln` then `dotnet test backend/MiniCRM.sln --no-build` from root. In frontend run `npm ci`, `npm run lint`, `npm run build` and `npm test`. The latter uses simulated responses. Run `npm run test:live` against the local test host to verify the real API and persistence. For the separate Node W1–W3 contract, run Vite on localhost:5173 and set `MINICRM_TEST_ORIGIN=http://localhost:5173` before running `node --test tests/access.test.mjs` from root. These checks create synthetic accounts and workspaces.
+
+The full pilot API fixture uses both fake providers in one host with PostgreSQL. It verifies that assistance and review cause no sends, repeated confirmation has one provider effect, a follow-up can complete, a foreign workspace is denied and Today shows the exact Won amount. The browser provider cases exercise operator review, lookup and fallback with simulated responses. The live browser suite verifies the authenticated manual workflow at the HTTP and persistence boundary.
 
 Capture commit, environment, scenario, observed outcome and any skipped cases. A release needs the [handover record](../releases/pilot.md) in addition to green automation.

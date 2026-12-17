@@ -49,6 +49,12 @@ All 15 xUnit cases, 8 browser cases with simulated responses and 2 Chromium jour
 | 7.1 · AI boundaries | The baseline HTTP checks failed at the missing settings mutation. Seven PostgreSQL and fake OpenAI transport tests covered scoped minimized context, an injected instruction with zero CRM effects, concurrent quotas, usage counts, provider refusal and the 12-second timeout. EF reported no model drift | Workspace controls and reviewed draft UI in 7.2 |
 | 7.2 · Reviewed suggestions | Chromium checked owner opt-in, explicit Uzbek output, preserved manual text after a failure, editable suggestions and zero sends. The UI offers Uzbek, Russian and English and still requires a separate Telegram review and send confirmation | Data review and provider credentials remain external gates |
 
+## P7 · Release verification
+
+| Task | Evidence | Remaining |
+| --- | --- | --- |
+| 8.1 · Regression suite | 38 xUnit tests, 18 Chromium cases with simulated responses, four Chromium journeys against PostgreSQL and one Node access contract passed. The full API journey exercised inquiry, a fake AI draft, one reviewed fake Telegram send, follow-up and exact Won value. Mobile accessibility and 360, 768, 1280 and 1440 px layouts were exercised. Strict OpenSpec and the package audit checks passed | Provider accounts and live operator acceptance remain external |
+
 ## External gates
 
 P0 requires interviews and a pilot decision. P7 requires a real business's data review, approved test bot, hosting, delivery authorization and onboarding. No local test substitutes for those decisions.
