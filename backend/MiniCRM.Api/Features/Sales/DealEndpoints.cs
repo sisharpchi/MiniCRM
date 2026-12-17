@@ -14,10 +14,10 @@ internal static class DealEndpoints
 
         var deals = sales.MapGroup("/deals");
         deals.MapGet("", async (Guid workspaceId, Guid? stageId, string? q, Guid? contactId, string? source,
-            string? followUp, int? limit, string? cursor, ClaimsPrincipal user, DealService service,
+            string? followUp, string? assigneeId, int? limit, string? cursor, ClaimsPrincipal user, DealService service,
             IDataProtectionProvider keys, CancellationToken ct) =>
         {
-            var filters = new DealFilters(stageId, q, contactId, source, followUp);
+            var filters = new DealFilters(stageId, q, contactId, source, followUp, assigneeId);
             var page = Pagination.Read(keys, workspaceId, JsonSerializer.Serialize(filters), cursor, limit);
             var result = await service.ListAsync(Actor(user), workspaceId, filters, page.Offset, page.Limit, ct);
             return Results.Ok(new

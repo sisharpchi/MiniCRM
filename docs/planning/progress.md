@@ -34,6 +34,12 @@ All 15 xUnit cases, 8 browser cases with simulated responses and 2 Chromium jour
 | 5.2 · Bot setup and intake | Chromium exercised owner setup and confirmed disconnect against simulated responses. PostgreSQL verified stable bot/chat bindings, two parallel first messages, replay after a fresh host and reconnection, recovery after an expired setup, and the verified webhook limit | Keep the public origin blank in isolated deployment rehearsals |
 | 5.3 · Reviewed replies | Chromium at 360 px checked edited text, a separate confirmation, interrupted response lookup and unknown-delivery acknowledgment. PostgreSQL tests counted one fake provider call to the bound chat and verified no calls on preview, changed text or removed access | A Telegram acceptance is the provider response. Customer delivery can remain unknown |
 
+## P5 · Follow-ups and Today
+
+| Task | Evidence | Remaining |
+| --- | --- | --- |
+| 6.1 · Task and metric contracts | Tests failed at missing routes, then exercised exact local-midnight boundaries, UTC responses, idempotent completion, foreign links, duplicate-safe totals and live database serialization against close | Task and dashboard browser evidence in 6.2–6.3 |
+
 ## External gates
 
 P0 requires interviews and a pilot decision. P7 requires a real business's data review, approved test bot, hosting, delivery authorization and onboarding. No local test substitutes for those decisions.

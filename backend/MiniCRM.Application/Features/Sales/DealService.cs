@@ -16,7 +16,7 @@ public sealed record DealDto(Guid Id, DealContactDto Contact, string Title, stri
 public sealed record DealStageTotal(Guid StageId, int Count, string KnownValue, int UnquotedCount);
 public sealed record DealPage(List<DealDto> Items, List<DealStageTotal> StageCounts);
 public sealed record DealTransition(DealDto Deal, int CancelledTaskCount);
-public sealed record DealFilters(Guid? StageId, string? Q, Guid? ContactId, string? Source, string? FollowUp);
+public sealed record DealFilters(Guid? StageId, string? Q, Guid? ContactId, string? Source, string? FollowUp, string? AssigneeId);
 
 public sealed class DealService(IAppDbContext db, IWorkspaceAccess access, TimeProvider clock)
 {
@@ -43,6 +43,11 @@ public sealed class DealService(IAppDbContext db, IWorkspaceAccess access, TimeP
         if (filters.StageId is { } stageId) query = query.Where(row => row.Deal.StageId == stageId);
         if (filters.ContactId is { } contactId) query = query.Where(row => row.Deal.ContactId == contactId);
         if (filters.Source is { } source) query = query.Where(row => row.Deal.Source == source);
+        if (filters.AssigneeId is { } assignee)
+        {
+            var id = assignee == "unassigned" ? null : assignee;
+            query = query.Where(row => row.Deal.AssigneeId == id);
+        }
         if (filters.Q?.Trim() is { Length: > 0 } term)
         {
             if (term.Length > 254 || term.Contains('\0'))

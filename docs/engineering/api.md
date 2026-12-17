@@ -33,15 +33,16 @@ Same origin, JSON camelCase, HTTPS, opaque string identifiers, ISO 8601 instants
 | GET / PUT / DELETE W/contacts/{id} | Read, replace editable fields with version, or If-Match | Contact including version or 204. Linked delete gives 409 `contact_in_use` |
 | GET / POST W/contacts/{id}/notes | Page or {text} | List or note {id, text, authorId, createdAt} |
 | GET W/stages | None | Array of five {id, key, sortOrder, outcome} entries |
-| GET W/deals | stageId, q (contact or title), contactId, source, followUp, cursor, limit | {items, nextCursor, stageCounts}. Each total contains {stageId, count, knownValue, unquotedCount}. A single lane can fetch its own page |
+| GET W/deals | stageId, q (contact or title), contactId, source, followUp, assigneeId, cursor, limit | {items, nextCursor, stageCounts}. Each total contains {stageId, count, knownValue, unquotedCount}. A single lane can fetch its own page |
 | POST W/deals | contactId, title, value, assigneeId? | Manual New deal |
 | GET / PUT W/deals/{id} | Read or {title, value, assigneeId, version} | Deal with contact {id, name}, stageId, source, nextTask, pendingTaskCount, closedAt, lossReason, version, updatedAt and replyEligible |
 | PATCH W/deals/{id}/stage | stageId, version, confirmClose?, lossReason? | {deal, cancelledTaskCount}. Terminal moves require confirmClose |
-| GET / POST W/tasks | dealId, state, bucket, assigneeId filters or {title, dueAt, dealId?, assigneeId?} | List or task with state and version |
+| GET / POST W/tasks | dealId, state, bucket, assigneeId filters or {title, dueAt, dealId?, assigneeId?} | List or created task. When omitted, assigneeId defaults to the creator. An explicit null unassigns |
+| GET W/tasks/{id} | None | Task with dealId, dealTitle, title, dueAt, assigneeId, state, version, createdAt, completedAt, cancelledAt and nullable bucket |
 | PATCH W/tasks/{id} | version plus changed title, dueAt, assigneeId or terminal state | Task. Repeat identical completion returns saved completion |
-| GET W/dashboard | None | {asOf, zone, stageCounts, openCount, openValue, unquotedCount, wonCount, wonValue, missingFollowUpCount, overdueCount, todayCount, upcomingCount} |
+| GET W/dashboard | Optional assigneeId | {asOf, zone, stageCounts, openCount, openValue, unquotedCount, wonCount, wonValue, missingFollowUpCount, overdueCount, todayCount, upcomingCount}. Stage counts are keyed by stage name |
 
-`followUp` filters include overdue, today and missing. For overlapping tasks use earliest pending on the card. Task buckets are overdue, today, upcoming and later. Stage keys are new, contacted, negotiation, won, lost. Fixed stage IDs are workspace-specific.
+`followUp` filters include overdue, today and missing. For overlapping tasks use earliest pending on the card. Task buckets are overdue, today, upcoming and later. Submit due times with an explicit offset. Responses use UTC. Set an assignee filter to a member ID or `unassigned`. On Today, the filter applies to deals and tasks separately. A pending task satisfies the deal's follow-up regardless of its assignee. Stage keys are new, contacted, negotiation, won and lost. Fixed stage IDs are workspace-specific.
 
 ## Providers
 
